@@ -1,0 +1,693 @@
+{
+  "@@locale": "en",
+  "appName": "StokvelX",
+  "tagline": "YOUR MONEY. YOUR COMMUNITY. YOUR RULES.",
+  "roleAdministrator": "Administrator",
+  "roleTreasurer": "Treasurer",
+  "roleChairperson": "Chairperson",
+  "roleSecretary": "Secretary",
+  "roleMember": "Member",
+  "categoryGrocery": "Grocery Stokvel",
+  "categoryBurial": "Burial Society",
+  "categorySavings": "Savings Stokvel",
+  "categoryInvestment": "Investment Stokvel",
+  "categoryRotational": "Rotational Payout Stokvel",
+  "categorySchoolFees": "School Fees Stokvel",
+  "categoryProperty": "Property Stokvel",
+  "categoryHoliday": "Holiday Stokvel",
+  "categoryEmergency": "Emergency Support Stokvel",
+  "categoryCustom": "Custom Stokvel",
+  "frequencyWeekly": "Weekly",
+  "frequencyFortnightly": "Fortnightly",
+  "frequencyMonthly": "Monthly",
+  "frequencyCustom": "Custom",
+  "statusConfirmed": "Confirmed",
+  "statusPendingCheck": "Pending check",
+  "statusPaidOut": "Paid out",
+  "statusRejected": "Rejected",
+  "statusWaitingToSend": "Waiting to send",
+  "memberActive": "Active",
+  "memberPending": "Pending approval",
+  "memberSuspended": "Suspended",
+  "memberResigned": "Resigned",
+  "memberRemoved": "Removed",
+  "proposalTypePayout": "Payout proposal",
+  "proposalTypeContribution": "Contribution change",
+  "proposalTypeRules": "Rule change",
+  "proposalTypeInvestment": "Investment",
+  "proposalTypeLoanPolicy": "Loan policy",
+  "proposalTypeExpenditure": "Exceptional expense",
+  "signoffWaitingForVote": "Waiting for vote",
+  "signoffPending": "Awaiting sign-off",
+  "signoffApproved": "Approved",
+  "signoffRejected": "Rejected",
+  "voteApprove": "Approve",
+  "voteReject": "Reject",
+  "voteAbstain": "Abstain",
+  "errorNetwork": "You're offline or the connection dropped. Check your data or Wi-Fi and try again.",
+  "errorSessionExpired": "Your session has ended. Please log in again.",
+  "errorForbidden": "Only the administrator can do this.",
+  "errorNotFound": "We couldn't find that. It may have been removed.",
+  "errorValidation": "Some details aren't right. Check them and try again.",
+  "errorConflict": "This was already done. Refresh to see the latest.",
+  "errorServer": "StokvelX is having trouble right now. Please try again in a few minutes.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "memberAtRisk": "At risk · {count} missed",
+  "@memberAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDaysHours": "{days} d {hours} h",
+  "@durationDaysHours": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "loading": "Loading",
+  "retry": "Try again",
+  "navHome": "Home",
+  "navVault": "Vault",
+  "navCommunity": "Community",
+  "navLoans": "Loans",
+  "navMore": "More",
+  "contributeFabLabel": "Contribute to your stokvel",
+  "back": "Back",
+  "splashFailed": "We couldn't start StokvelX. Check your connection and try again.",
+  "builtInSouthAfrica": "Built in South Africa",
+  "languageEnglish": "English",
+  "changeLanguage": "Change language",
+  "chooseLanguage": "Choose your language",
+  "comingSoon": "Coming soon",
+  "welcomeHeadline1": "Your Money.",
+  "welcomeHeadline2": "Your Community.",
+  "welcomeHeadline3": "Your Rules.",
+  "welcomeBody": "Run your stokvel with clear records, fair votes and contributions every member can see.",
+  "createAccount": "Create an account",
+  "haveAccount": "I already have an account",
+  "joinWithCode": "Join a group with a 5-digit code",
+  "registrationComingNext": "Registration opens in the next release. Ask your administrator for a group code to join.",
+  "sampleGroupName": "Ubuntu Savings Circle",
+  "groupVault": "Group vault",
+  "languageComingSoon": "{language} is coming soon. StokvelX is in English for now.",
+  "@languageComingSoon": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Log in to see your groups, contributions and votes.",
+  "loginWith": "Log in with",
+  "mobileNumber": "Mobile number",
+  "email": "Email",
+  "saMobileNumber": "South African mobile number",
+  "otpHint": "We'll send a one-time PIN to verify it's you.",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "rememberDevice": "Remember this device",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordComingNext": "Password reset by one-time PIN opens in the next release. Your administrator can help in the meantime.",
+  "logIn": "Log in",
+  "useFingerprint": "Use fingerprint",
+  "fingerprintSubtitle": "An extra check on this device",
+  "newToStokvelX": "New to StokvelX?",
+  "loginWrongCredentials": "That mobile number or password isn't right. Try again.",
+  "biometricReason": "Confirm it's you to open StokvelX",
+  "biometricNeedsPassword": "Log in with your password once to use your fingerprint on this device.",
+  "validationMobileRequired": "Enter your mobile number.",
+  "validationMobileInvalid": "Enter a valid South African mobile number, e.g. 082 456 7890.",
+  "validationEmailRequired": "Enter your email address.",
+  "validationEmailInvalid": "Enter a valid email address.",
+  "validationPasswordRequired": "Enter your password.",
+  "joinGroupTitle": "Join a group",
+  "joinEnterCode": "Enter the group code",
+  "joinCodeExplainer": "Ask your group administrator for the 5-digit code. It changes every 5 hours.",
+  "joinCodeFieldLabel": "5-digit group code",
+  "joinVerifying": "Checking the code…",
+  "joinCodeInvalid": "That code isn't valid or has expired. Ask your administrator for the current code.",
+  "joinNextYouWill": "Next, you will",
+  "joinNextProfile": "Complete your profile",
+  "joinNextId": "Upload your ID (PNG, JPG, WEBP or PDF, up to 2 MB)",
+  "joinNextAgreement": "Read and sign the membership agreement",
+  "joinNextApproval": "Wait for the administrator to approve you",
+  "continueLabel": "Continue",
+  "joinStepTwoTitle": "Profile, ID and agreement",
+  "joinStepTwoBody": "Step 2 (profile, ID upload and signing the membership agreement) is the next part of the app to be built. Your code is verified; nothing has been submitted yet.",
+  "close": "Close",
+  "groupOpen": "Open",
+  "groupFull": "Full",
+  "contribution": "Contribution",
+  "frequencyLabel": "Frequency",
+  "members": "Members",
+  "joinStep": "STEP {step} OF {total}",
+  "@joinStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "joinCodeVerified": "Code verified — valid for another {time}",
+  "@joinCodeVerified": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "Good morning, Chief!",
+  "greetingAfternoon": "Good afternoon, Chief!",
+  "greetingEvening": "Good evening, Chief!",
+  "notifications": "Notifications",
+  "notificationsComingNext": "The notification centre opens in the next release.",
+  "switchGroup": "Switch group",
+  "yourGroups": "Your groups",
+  "noGroupYet": "You're not in a group yet. Ask an administrator for a 5-digit code.",
+  "recentOperations": "Recent operations",
+  "fullRecords": "Full records",
+  "noOperationsYet": "No operations yet. Your first contribution will show here.",
+  "contribute": "Contribute",
+  "communityPulse": "Community pulse",
+  "seeAll": "See all",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "showAmounts": "Show amounts",
+  "hideAmounts": "Hide amounts",
+  "totalGroupBalance": "Total group balance",
+  "yourContributions": "Your contributions",
+  "goalProgress": "Progress towards savings goal",
+  "testnetLedger": "Testnet ledger · Avalanche Fuji",
+  "noTestnetTransactions": "No testnet transactions yet.",
+  "requestLoan": "Request loan",
+  "sendMoney": "Send money",
+  "requestPayout": "Request payout",
+  "inviteMember": "Invite member",
+  "viewReports": "View reports",
+  "encouragementSent": "Encouragement sent.",
+  "react": "React",
+  "removeReaction": "Remove reaction",
+  "sendEncouragement": "Send encouragement",
+  "notificationsUnread": "Notifications, unread",
+  "queuedContributions": "{count, plural, =1{1 contribution is waiting to send} other{{count} contributions are waiting to send}}",
+  "@queuedContributions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalPercent": "{percent}% of {goal} goal",
+  "@goalPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "featureComingNext": "{feature} opens in the next release.",
+  "@featureComingNext": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "statement": "Statement",
+  "statementRequested": "Your statement is being prepared. We'll notify you when it's ready to download.",
+  "verifiedBalanceZar": "Verified balance · ZAR",
+  "collectedThisMonth": "collected this month",
+  "availableFunds": "Available funds",
+  "reservedForPayouts": "Reserved for payouts",
+  "outstandingLoans": "Outstanding loans",
+  "totalRepayments": "Total repayments",
+  "totalContributions": "Total contributions",
+  "collectionRate": "Collection rate",
+  "rotateCodeTitle": "Rotate the join code now?",
+  "rotateCodeBody": "The current code stops working immediately. Anyone you've already sent it to will need the new code. This is logged.",
+  "cancel": "Cancel",
+  "rotateNow": "Rotate now",
+  "codeRotated": "New join code issued.",
+  "groupJoinCode": "Group join code",
+  "rotatesEvery5h": "Rotates every 5 h",
+  "expiresIn": "Expires in",
+  "timeLeftOnCode": "Time left on this code",
+  "copyInvite": "Copy invite",
+  "inviteCopied": "Invite copied. Paste it into WhatsApp or SMS.",
+  "rotationNote": "Only administrators can rotate the code. Every rotation is logged.",
+  "records": "Records",
+  "ledger": "Ledger",
+  "tabVerifiedZar": "Verified ZAR",
+  "tabTestnet": "Testnet",
+  "noVerifiedRecords": "No verified records yet.",
+  "noPendingRecords": "Nothing waiting for the treasurer.",
+  "matched": "Matched",
+  "testnetTabNote": "Fuji TEST records are kept apart from rand. Open the latest receipt from Home.",
+  "testnetOpenFromHome": "Tap the testnet strip on Home to open the latest receipt.",
+  "tabPending": "Pending · {count}",
+  "@tabPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinCodeSemantics": "Join code {digits}",
+  "@joinCodeSemantics": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteMessage": "Join {group} on StokvelX. Open the app, tap “Join a group” and enter code {code}. The code changes every 5 hours.",
+  "@inviteMessage": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "otherAmount": "Other amount",
+  "done": "Done",
+  "proofTooLarge": "That file is bigger than 2 MB. Choose a smaller image or PDF.",
+  "contributionQueuedTitle": "Saved — waiting to send",
+  "contributionQueuedBody": "You're offline. We kept your payment record on this phone and will send it as soon as you're connected. It hasn't reached the treasurer yet.",
+  "contributionRecordedTitle": "Payment recorded as Pending",
+  "contributionRecordedBody": "The treasurer will match it to the bank record. You'll get a notification once it's confirmed.",
+  "backToHome": "Back to Home",
+  "amount": "Amount",
+  "other": "Other",
+  "payWith": "Pay with",
+  "payShap": "PayShap",
+  "payShapSubtitle": "Instant, using your bank's PayShap",
+  "eftTransfer": "EFT bank transfer",
+  "eftSubtitle": "Can take up to 2 working days",
+  "paymentInstructions": "Payment instructions",
+  "accountName": "Account name",
+  "bank": "Bank",
+  "accountNumber": "Account number",
+  "yourReference": "Your reference — use it exactly",
+  "copyReference": "Copy reference",
+  "referenceCopied": "Reference copied.",
+  "uploadProof": "Upload proof of payment",
+  "uploadProofHint": "Optional · PNG, JPG or PDF up to 2 MB",
+  "proofAttached": "Attached · checked by the treasurer",
+  "removeFile": "Remove file",
+  "pendingNotice": "Your contribution shows as Pending until the treasurer matches it to the bank record. A screenshot alone never marks it as paid.",
+  "pendingWord": "Pending",
+  "iHavePaid": "I've made the payment",
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "flat": "flat",
+  "reducingBalance": "reducing balance",
+  "activeLoan": "Active loan",
+  "remaining": "Remaining",
+  "nextInstalment": "Next instalment",
+  "loanRepaid": "Loan repaid so far",
+  "repayNow": "Repay now",
+  "settleEarly": "Settle early",
+  "loanSubmitted": "Application sent. It's now Under Review by your administrator.",
+  "loanCalculator": "Loan calculator",
+  "repayOver": "Repay over",
+  "repaymentPeriod": "Repayment period",
+  "serviceCharge": "Service charge",
+  "lowerCharge": "Lower charge",
+  "raiseCharge": "Raise charge",
+  "flatExplainer": "Flat charge: worked out once on the amount you borrow, not on the remaining balance. Repaid monthly.",
+  "reducingExplainer": "Reducing balance: each month's charge is worked out on what you still owe, so it gets smaller as you repay.",
+  "principal": "Principal",
+  "totalRepayable": "Total repayable",
+  "eachInstalment": "Each instalment",
+  "repaymentSchedule": "Repayment schedule",
+  "instalment": "Instalment",
+  "balanceAfter": "Balance after",
+  "addGuarantor": "Add a guarantor",
+  "underReviewNote": "Your application goes to Under Review. Only the group administrator can approve it, after affordability and group liquidity checks.",
+  "groupRule": "Group rule: {rate}% {method}",
+  "@groupRule": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "repayingProgress": "Repaying · {paid} of {total}",
+  "@repayingProgress": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLimit": "Group limit {amount}",
+  "@groupLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "monthsShort": "{count} mo",
+  "@monthsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guarantorCapacity": "{count, plural, =0{Optional · no members have capacity} =1{Optional · 1 member has capacity} other{Optional · {count} members have capacity}}",
+  "@guarantorCapacity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applyFor": "Apply for {amount}",
+  "@applyFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMembers": "Search members",
+  "invite": "Invite",
+  "filterMembers": "Filter members",
+  "noMembersInFilter": "No members here.",
+  "paymentConsistency": "Payment consistency",
+  "atRiskExplainer": "One more missed month makes them eligible for removal, after a 7-day grace period. The administrator reviews every case first.",
+  "offerPaymentPlan": "Offer payment plan",
+  "sendReminder": "Send reminder",
+  "paymentPlanOffered": "Payment plan offered.",
+  "reminderSent": "Reminder sent.",
+  "nextMeeting": "Next meeting",
+  "illAttend": "I'll attend",
+  "attendingConfirmed": "You're attending",
+  "viewAgenda": "View agenda",
+  "discoverPublicStokvels": "Discover public stokvels",
+  "discoverSubtitle": "Grocery, burial, property, education and more",
+  "votesNeedYou": "{count, plural, =1{1 vote needs you} other{{count} votes need you}}",
+  "@votesNeedYou": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voteClosesIn": "{title} · closes in {time}",
+  "@voteClosesIn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "All {count}",
+  "@filterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterActive": "Active {count}",
+  "@filterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterAtRisk": "At risk {count}",
+  "@filterAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterPending": "Pending {count}",
+  "@filterPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missedContributionsTitle": "{name} has missed {count, plural, =1{1 contribution} other{{count} contributions}}",
+  "@missedContributionsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capitalStaysTheirs": "{name}'s contributions stay {name}'s:",
+  "@capitalStaysTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingWhere": "{time} · {venue}",
+  "@meetingWhere": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "venue": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingWhereWithVideo": "{time} · {venue} · also on video",
+  "@meetingWhereWithVideo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "venue": {
+        "type": "String"
+      }
+    }
+  },
+  "voteTitle": "Vote",
+  "confirmVoteBody": "Votes can't be changed once cast. Your vote is recorded in the group's audit history.",
+  "voteRecorded": "Your vote has been recorded.",
+  "votingClosed": "Voting closed",
+  "resultsSoFar": "Results so far",
+  "abstained": "Abstained",
+  "yourVote": "Your vote",
+  "highValueSignoff": "High-value payout sign-off",
+  "highValueSignoffNote": "Payouts over R20,000 need two officials after the vote passes.",
+  "recentDecisions": "Recent decisions",
+  "noDecisionsYet": "No decisions yet.",
+  "confirmVoteTitle": "Vote “{choice}”?",
+  "@confirmVoteTitle": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmVote": "Yes, {choice}",
+  "@confirmVote": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "closesIn": "Closes in {time}",
+  "@closesIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proposedBy": "Proposed by {name}, {role} · {date}",
+  "@proposedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "votedOfEligible": "{cast} of {eligible} eligible voted",
+  "@votedOfEligible": {
+    "placeholders": {
+      "cast": {
+        "type": "int"
+      },
+      "eligible": {
+        "type": "int"
+      }
+    }
+  },
+  "approveCount": "Approve · {count}",
+  "@approveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectCount": "Reject · {count}",
+  "@rejectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youVoted": "You voted: {choice}",
+  "@youVoted": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionPassed": "Passed {percent}% · {date}",
+  "@decisionPassed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionRejected": "Rejected {percent}% · {date}",
+  "@decisionRejected": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profile": "Profile",
+  "paymentHistory": "Payment history",
+  "documentsAndContracts": "Documents and contracts",
+  "financialReports": "Financial reports",
+  "settings": "Settings",
+  "security": "Security",
+  "helpAndSupport": "Help and support",
+  "idVerified": "ID verified",
+  "language": "Language",
+  "logOut": "Log out",
+  "logOutConfirmTitle": "Log out of StokvelX?",
+  "logOutConfirmBody": "You'll need your password to log in again on this device.",
+  "testnetReceipt": "Testnet receipt",
+  "testNetworkPhrase": "test network",
+  "testnetWarning": "This is a test network record. TEST tokens are not rand, have no guaranteed value and are kept apart from your ZAR balances.",
+  "copied": "Copied.",
+  "awaitingConfirmation": "Awaiting confirmation",
+  "network": "Network",
+  "transactionHash": "Transaction hash",
+  "fromLabel": "From",
+  "toGroupVault": "To (group vault)",
+  "block": "Block",
+  "time": "Time",
+  "stokvelxReference": "StokvelX reference",
+  "copyHash": "Copy hash",
+  "explorer": "Explorer",
+  "explorerLinkCopied": "Couldn't open a browser, so the Fuji explorer link was copied instead.",
+  "downloadReceipt": "Download receipt",
+  "versionFooter": "StokvelX v{version} · Your Money. Your Community. Your Rules.",
+  "@versionFooter": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmedBlocks": "Confirmed · {count} blocks",
+  "@confirmedBlocks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "networkValue": "{name} · Chain ID {chainId}",
+  "@networkValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "chainId": {
+        "type": "int"
+      }
+    }
+  }
+}
