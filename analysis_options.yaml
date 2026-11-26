@@ -7,6 +7,13 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+  errors:
+    # TEMPORARY (decided 2026-11-26): Flutter 3.47+ deprecates
+    # package:flutter/material.dart in favour of package:material_ui. Moving
+    # needs go_router 18, google_fonts 9 and Riverpod 3 together; that is
+    # planned as its own step after the backend works. Delete this block then,
+    # so other deprecations (withOpacity, MaterialState…) are reported again.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:
