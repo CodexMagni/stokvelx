@@ -23,6 +23,12 @@ flutter test
 
 `flutter pub get` generates the localisation code into `lib/l10n/gen/` from `lib/l10n/app_en.arb`.
 
+### Backend
+
+The API and database live in the sibling folder `../stokvelx-api` (see its
+README: `npm run db:local`, `db:setup`, `migrate`, `seed`, `dev`). With the dev
+seed loaded, log in with 082 456 7890 / demo-password-123.
+
 ### Mock vs live API
 
 | Mode | Command |
