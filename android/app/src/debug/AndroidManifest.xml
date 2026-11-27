@@ -4,4 +4,8 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- DEBUG BUILDS ONLY: lets the app reach the local development API over
+         plain http (http://localhost:4000 via `adb reverse`, or the PC's IP).
+         Release builds do not include this file, so they stay HTTPS-only. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>
