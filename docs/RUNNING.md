@@ -12,7 +12,7 @@ You need **two terminals** (VS Code: Terminal → New Terminal, twice).
 Already done on this computer — skip unless you set up a new one.
 
 ```
-cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX-API"
+cd "C:\Users\phath\Music\Project Potfoilo\stokvelx-api"
 npm install
 copy .env.example .env        (then fill in every CHANGE_ME and empty secret)
 npm run db:local              (leave running, then in another terminal:)
@@ -28,7 +28,7 @@ npm run seed                  (then stop db:local with Ctrl+C)
 2. **Terminal 1 — start the backend** (leave it running):
 
    ```
-   cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX-API"
+   cd "C:\Users\phath\Music\Project Potfoilo\stokvelx-api"
    npm run start:local
    ```
 
@@ -39,7 +39,7 @@ npm run seed                  (then stop db:local with Ctrl+C)
 3. **Terminal 2 — start the app:**
 
    ```
-   cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX"
+   cd "C:\Users\phath\Music\Project Potfoilo\stokvelx"
    flutter run --dart-define=API_BASE_URL=http://localhost:4000/api
    ```
 
