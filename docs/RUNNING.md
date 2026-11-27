@@ -1,92 +1,75 @@
 # Running StokvelX on your computer and phone
 
-You need **three terminals** open at the same time (VS Code: Terminal → New Terminal, three times).
+You need **two terminals** (VS Code: Terminal → New Terminal, twice).
 
 | Terminal | Folder | Runs |
 |---|---|---|
-| 1 | `stokvelx-api` | the database |
-| 2 | `stokvelx-api` | the API (shows the SMS codes) |
-| 3 | `stokvelx` | the app on your phone |
+| 1 | `stokvelx-api` | database + API + phone connection (shows the sign-up codes) |
+| 2 | `stokvelx` | the app on your phone |
 
 ## First time only
 
 Already done on this computer — skip unless you set up a new one.
 
 ```
-cd "C:\Users\phath\Music\Project Potfoilo\stokvelx-api"
+cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX-API"
 npm install
 copy .env.example .env        (then fill in every CHANGE_ME and empty secret)
 npm run db:local              (leave running, then in another terminal:)
 npm run db:setup
 npm run migrate
-npm run seed
+npm run seed                  (then stop db:local with Ctrl+C)
 ```
 
 ## Every time
 
-### Terminal 1 — database (leave it running)
+1. **Plug in the phone** with USB debugging on.
 
-```
-cd "C:\Users\phath\Music\Project Potfoilo\stokvelx-api"
-npm run db:local
-```
-
-Wait for: `PostgreSQL is running on port 5433.`
-
-### Terminal 2 — API (leave it running)
-
-```
-cd "C:\Users\phath\Music\Project Potfoilo\stokvelx-api"
-npm run migrate
-npm run dev
-```
-
-`npm run migrate` only does something after an update; it is safe to run every time.
-Check it works: open http://localhost:4000/api/health in your browser → `{"ok":true}`.
-
-### Terminal 3 — app on your phone (USB cable)
-
-1. Plug in the phone with **USB debugging** on (Settings → Developer options).
-2. Connect the phone to the API through the cable:
+2. **Terminal 1 — start the backend** (leave it running):
 
    ```
-   %LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe reverse tcp:4000 tcp:4000
+   cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX-API"
+   npm run start:local
    ```
 
-   Repeat this whenever you unplug the phone or restart the computer.
-3. Start the app:
+   It starts the database, updates its tables, connects the phone over USB and
+   starts the API. Wait for **Ready.** If it says the phone was not found, plug
+   it in: it connects by itself within a few seconds.
+
+3. **Terminal 2 — start the app:**
 
    ```
-   cd "C:\Users\phath\Music\Project Potfoilo\stokvelx"
+   cd "C:SERSPHATHMUSICPROJECT POTFOILOSTOKVELX"
    flutter run --dart-define=API_BASE_URL=http://localhost:4000/api
    ```
 
-While it runs: `r` reloads your code changes, `R` restarts the app, `q` quits.
-After changing Android settings or adding a package, quit with `q` and run it again.
+   Always include the `--dart-define=API_BASE_URL=…` part. While it runs: `r` reloads code
+   changes, `R` restarts the app, `q` quits.
 
-**Android emulator instead of a phone:** skip step 2 and use
-`flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api`.
+**Android emulator instead of a phone:** use `API_BASE_URL=http://10.0.2.2:4000/api`.
 
 ## Using it
 
 - **Create an account:** Welcome → Create an account → fill in the form → Create account.
-  The 6-digit code appears in **Terminal 2**, e.g.
+  The 6-digit code appears in **Terminal 1**, e.g.
   `[dev SMS to +2772*****11] Your StokvelX code is 106035.` Type it into the app.
   (No real SMS is sent until an SMS provider is set up.)
 - **Demo account** (has a [DEMO] group with data): `082 456 7890` / `Phathutshedzo@23`.
 
 ## Stopping
 
-Press `q` in Terminal 3, then `Ctrl+C` in Terminal 2 and Terminal 1. Your data is kept for next time.
+Press `q` in Terminal 2, then `Ctrl+C` in Terminal 1 (it stops the API and the database). Your data is kept for next time.
 
 ## When something goes wrong
 
 | You see | Do this |
 |---|---|
-| "You're offline or the connection dropped" | Check Terminals 1 and 2 are running and http://localhost:4000/api/health works. Run the `adb reverse` command again. Make sure you started the app with `API_BASE_URL=http://localhost:4000/api`. |
-| "PostgreSQL did not start" | Make sure no other Terminal 1 is already running it. Close all terminals and try again; the log printed under the message says why. |
+| "You're offline or the connection dropped" | Terminal 1 must still be running and show **Ready.** — check http://localhost:4000/api/health in a browser. Make sure you started the app with `API_BASE_URL=http://localhost:4000/api` (quit with `q` and run it again if not). |
+| Login says the number or password is wrong | The account may not exist yet: if Create account never got past "You're offline", nothing was saved. Create the account again while Terminal 1 is running. |
+| "Port 4000 is already in use" | Another copy of the backend is running (another terminal). Close it, then run `npm run start:local` again. |
+| "PostgreSQL did not start" | Close every terminal and run `npm run start:local` again; the log printed under the message says why. |
 | `flutter devices` doesn't list the phone | Re-plug the cable, accept "Allow USB debugging" on the phone, choose "File transfer" mode. |
-| "That code is not right" | Use the newest code in Terminal 2. After 5 wrong tries ask for a new code (wait for the 60 s countdown). |
+| "That code is not right" | Use the newest code in Terminal 1. After 5 wrong tries ask for a new code (wait for the 60 s countdown). |
 | "Too many attempts" | Wait a few minutes; this protects real users from guessing. |
 | Demo password refused | `npm run demo:password` in `stokvelx-api` (development database only). |
 
