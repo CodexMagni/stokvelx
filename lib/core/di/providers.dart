@@ -51,6 +51,8 @@ final Provider<ApiClient> apiClientProvider = Provider<ApiClient>((ref) {
   return ApiClient(
     baseUrl: kApiBaseUrl,
     tokenProvider: () => HttpAuthRepository.readToken(storage),
+    // An expired access token is refreshed once before the user is logged out.
+    refreshSession: () => HttpAuthRepository.refreshTokens(storage, kApiBaseUrl),
     // Read lazily at call time (not during build) to avoid a provider cycle.
     onUnauthorized: () => ref.read(sessionControllerProvider).markExpired(),
   );

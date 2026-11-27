@@ -27,7 +27,7 @@ flutter test
 
 The API and database live in the sibling folder `../stokvelx-api` (see its
 README: `npm run db:local`, `db:setup`, `migrate`, `seed`, `dev`). With the dev
-seed loaded, log in with 082 456 7890 / demo-password-123.
+seed loaded, log in with 082 456 7890 / Phathutshedzo@23 (local demo account only).
 
 ### Mock vs live API
 

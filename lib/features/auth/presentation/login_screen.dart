@@ -23,7 +23,9 @@ import '../../../core/widgets/sx_text_field.dart';
 import '../../../core/widgets/sx_top_bar.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../core/router/app_router.dart';
 import '../domain/auth_repository.dart';
+import 'verify_phone_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -40,6 +42,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _remember = true;
   bool _busy = false;
   String? _error;
+
+  /// Set when the API says this account still needs its number verified.
+  ({String phone, String masked})? _unverified;
 
   @override
   void initState() {
@@ -65,6 +70,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _unverified = null;
     });
     final id = _method == LoginMethod.mobile ? normaliseSaMobile(_identifier.text)! : _identifier.text.trim();
     try {
@@ -72,7 +78,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await _offerBiometrics();
       // The router redirect takes the member to Home.
     } catch (e) {
-      if (mounted) setState(() => _error = (e is ApiException && e.kind == ApiErrorKind.unauthorized) ? l.loginWrongCredentials : l.errorMessage(e));
+      if (!mounted) return;
+      setState(() {
+        if (e is ApiException && e.code == 'phoneNotVerified') {
+          // Only for mobile login do we know the full number to send a new code to.
+          _error = _method == LoginMethod.mobile ? l.verifyNumberFirst : '${l.verifyNumberFirst} ${l.verifyUseMobile}';
+          if (_method == LoginMethod.mobile) _unverified = (phone: id, masked: e.maskedPhone ?? id);
+        } else {
+          _error = (e is ApiException && e.kind == ApiErrorKind.unauthorized) ? l.loginWrongCredentials : l.errorMessage(e);
+        }
+      });
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -207,6 +222,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ],
             ),
             if (_error != null) SxNoticeBanner(message: _error!, tone: SxTone.danger, icon: SxIcons.warning),
+            if (_unverified case final u?)
+              SxButton(
+                key: const ValueKey('verifyNow'),
+                label: l.verifyNow,
+                variant: SxButtonVariant.ghost,
+                onPressed: () => openVerifyFor(context, ref, phone: u.phone, masked: u.masked),
+              ),
             SxButton(label: l.logIn, isLoading: _busy, onPressed: _submit),
             if (showBiometric)
               SxLinkCard(
@@ -220,7 +242,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(l.newToStokvelX, style: AppText.bodySmall.copyWith(color: AppColors.muted)),
-                  SxLinkButton(label: l.createAccount, color: AppColors.lime, onPressed: () => showSxSnack(context, l.registrationComingNext)),
+                  SxLinkButton(label: l.createAccount, color: AppColors.lime, onPressed: () => context.push(Routes.register)),
                 ],
               ),
             ),

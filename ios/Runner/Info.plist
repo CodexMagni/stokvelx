@@ -68,5 +68,9 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>StokvelX uses Face ID as an extra check before opening your stokvel.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>StokvelX uses the camera only when you choose to take a profile photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>StokvelX opens your photos only when you choose a profile photo.</string>
 </dict>
 </plist>

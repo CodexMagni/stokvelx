@@ -15,16 +15,14 @@ class HttpContributionRepository implements ContributionRepository {
 
   @override
   Future<TransactionRecord> submit(ContributionSubmission s) async {
-    final fields = <String, dynamic>{
-      'amountCents': s.amountCents,
-      'method': s.method.name,
-      if (s.proofFilePath != null) 'proof': await MultipartFile.fromFile(s.proofFilePath!),
-    };
-    final j = await _api.postForm(
-      '/groups/${s.groupId}/contributions',
-      FormData.fromMap(fields),
-      idempotencyKey: s.idempotencyKey,
-    );
+    // Built fresh for each attempt: a FormData can only be sent once, and a
+    // retry after a session refresh reuses the same idempotency key.
+    FormData build() => FormData.fromMap({
+          'amountCents': s.amountCents,
+          'method': s.method.name,
+          if (s.proofFilePath != null) 'proof': MultipartFile.fromFileSync(s.proofFilePath!),
+        });
+    final j = await _api.postForm('/groups/${s.groupId}/contributions', build, idempotencyKey: s.idempotencyKey);
     return TransactionRecord.fromJson(j);
   }
 }

@@ -562,12 +562,6 @@ abstract class AppLocalizations {
   /// **'Join a group with a 5-digit code'**
   String get joinWithCode;
 
-  /// No description provided for @registrationComingNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Registration opens in the next release. Ask your administrator for a group code to join.'**
-  String get registrationComingNext;
-
   /// No description provided for @sampleGroupName.
   ///
   /// In en, this message translates to:
@@ -2121,6 +2115,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} · Chain ID {chainId}'**
   String networkValue(String name, int chainId);
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your real details. Your stokvel needs to know who you are.'**
+  String get registerSubtitle;
+
+  /// No description provided for @fullLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full legal name'**
+  String get fullLegalName;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'As it appears on your ID.'**
+  String get fullNameHint;
+
+  /// No description provided for @validationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full legal name.'**
+  String get validationNameRequired;
+
+  /// No description provided for @validationNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2 to 120 characters.'**
+  String get validationNameLength;
+
+  /// No description provided for @mobileSignupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a 6-digit code to this number.'**
+  String get mobileSignupHint;
+
+  /// No description provided for @validationPasswordRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 8 to 128 characters with at least one letter and one number.'**
+  String get validationPasswordRule;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @validationConfirmRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your password again.'**
+  String get validationConfirmRequired;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @passwordStrengthWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength: weak'**
+  String get passwordStrengthWeak;
+
+  /// No description provided for @passwordStrengthFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength: fair'**
+  String get passwordStrengthFair;
+
+  /// No description provided for @passwordStrengthStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength: strong'**
+  String get passwordStrengthStrong;
+
+  /// No description provided for @profilePhotoOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo (optional)'**
+  String get profilePhotoOptional;
+
+  /// No description provided for @profilePhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG or WEBP, up to 2 MB. Helps your group recognise you.'**
+  String get profilePhotoHint;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo smaller than 2 MB.'**
+  String get photoTooLarge;
+
+  /// No description provided for @photoWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPG, PNG or WEBP photo.'**
+  String get photoWrongType;
+
+  /// No description provided for @acceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the Terms of Use and the Privacy Policy.'**
+  String get acceptTerms;
+
+  /// No description provided for @readTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Terms of Use'**
+  String get readTerms;
+
+  /// No description provided for @readPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Privacy Policy'**
+  String get readPrivacy;
+
+  /// No description provided for @validationTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the Terms of Use and the Privacy Policy to continue.'**
+  String get validationTermsRequired;
+
+  /// No description provided for @createAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountAction;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @phoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this mobile number already exists.'**
+  String get phoneTaken;
+
+  /// No description provided for @emailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email address already exists.'**
+  String get emailTaken;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a few minutes.'**
+  String get errorTooMany;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link.'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your number'**
+  String get verifyTitle;
+
+  /// No description provided for @verifySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {phone}.'**
+  String verifySentTo(String phone);
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @otpCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get otpCodeLabel;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @codeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a new code.'**
+  String get codeResent;
+
+  /// No description provided for @codeWrongAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{That code is not right. 1 try left.} other{That code is not right. {count} tries left.}}'**
+  String codeWrongAttempts(int count);
+
+  /// No description provided for @codeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right.'**
+  String get codeWrong;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Ask for a new code.'**
+  String get codeExpired;
+
+  /// No description provided for @codeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Ask for a new code.'**
+  String get codeLocked;
+
+  /// No description provided for @checkingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your code…'**
+  String get checkingCode;
+
+  /// No description provided for @photoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready, but your photo did not upload. You can add it later.'**
+  String get photoUploadFailed;
+
+  /// No description provided for @continueToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueToHome;
+
+  /// No description provided for @verifyNumberFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your mobile number first.'**
+  String get verifyNumberFirst;
+
+  /// No description provided for @verifyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify now'**
+  String get verifyNow;
+
+  /// No description provided for @verifyUseMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with your mobile number to verify it.'**
+  String get verifyUseMobile;
+
+  /// No description provided for @createStokvel.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a stokvel'**
+  String get createStokvel;
+
+  /// No description provided for @createStokvelComingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating a stokvel in the app is coming in the next step. For now, join one with a code from its administrator.'**
+  String get createStokvelComingNext;
 }
 
 class _AppLocalizationsDelegate

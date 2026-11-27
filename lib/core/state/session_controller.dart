@@ -41,6 +41,25 @@ class SessionController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ── Create account ─────────────────────────────────────────────────────────
+  Future<RegistrationResult> register(RegistrationRequest request) => _repo.register(request);
+
+  Future<void> resendCode(String phone) => _repo.resendCode(phone);
+
+  /// Checks the SMS code. The session is stored securely but the app stays on
+  /// the Verify screen until [adopt] is called (so the photo can upload first).
+  Future<Session> verifyPhone({required String phone, required String code}) => _repo.verifyPhone(phone: phone, code: code);
+
+  /// Uploads the profile photo for the session returned by [verifyPhone].
+  Future<UserProfile> uploadPhoto(String filePath) => _repo.uploadPhoto(filePath);
+
+  /// Signs the user in with a verified session; the router then opens Home.
+  void adopt(Session session) {
+    _session = session;
+    _phase = SessionPhase.signedIn;
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     await _repo.logout();
     _session = null;

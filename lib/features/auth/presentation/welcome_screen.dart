@@ -51,7 +51,7 @@ class WelcomeScreen extends StatelessWidget {
         ),
         Column(
           children: [
-            SxButton(label: l.createAccount, onPressed: () => showSxSnack(context, l.registrationComingNext)),
+            SxButton(label: l.createAccount, onPressed: () => context.push(Routes.register)),
             const SizedBox(height: 12),
             SxButton(label: l.haveAccount, variant: SxButtonVariant.ghost, onPressed: () => context.push(Routes.login)),
             const SizedBox(height: 4),

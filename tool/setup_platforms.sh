@@ -30,5 +30,12 @@ if ! grep -q NSFaceIDUsageDescription "$PLIST"; then
   mv "$PLIST.tmp" "$PLIST"
 fi
 
+# image_picker (profile photo): camera and photo library usage text.
+if ! grep -q NSCameraUsageDescription "$PLIST"; then
+  awk 'BEGIN{n=0} {lines[++n]=$0} END{last=0; for(i=n;i>0;i--) if (lines[i] ~ /</dict>/) {last=i; break}
+       for(i=1;i<=n;i++){ if(i==last){ print "	<key>NSCameraUsageDescription</key>"; print "	<string>StokvelX uses the camera only when you choose to take a profile photo.</string>"; print "	<key>NSPhotoLibraryUsageDescription</key>"; print "	<string>StokvelX opens your photos only when you choose a profile photo.</string>" } print lines[i] } }' "$PLIST" > "$PLIST.tmp"
+  mv "$PLIST.tmp" "$PLIST"
+fi
+
 flutter pub get
 echo "Done. Run: flutter run"

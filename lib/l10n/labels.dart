@@ -90,6 +90,7 @@ extension SxLabels on AppLocalizations {
         ApiErrorKind.notFound => errorNotFound,
         ApiErrorKind.validation => error.message ?? errorValidation,
         ApiErrorKind.conflict => error.message ?? errorConflict,
+        ApiErrorKind.tooManyRequests => errorTooMany,
         ApiErrorKind.server => errorServer,
         ApiErrorKind.unknown => errorUnknown,
       };

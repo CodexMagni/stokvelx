@@ -112,7 +112,6 @@
   "createAccount": "Create an account",
   "haveAccount": "I already have an account",
   "joinWithCode": "Join a group with a 5-digit code",
-  "registrationComingNext": "Registration opens in the next release. Ask your administrator for a group code to join.",
   "sampleGroupName": "Ubuntu Savings Circle",
   "groupVault": "Group vault",
   "languageComingSoon": "{language} is coming soon. StokvelX is in English for now.",
@@ -689,5 +688,78 @@
         "type": "int"
       }
     }
-  }
+  },
+  "registerTitle": "Create your account",
+  "registerSubtitle": "Use your real details. Your stokvel needs to know who you are.",
+  "fullLegalName": "Full legal name",
+  "fullNameHint": "As it appears on your ID.",
+  "validationNameRequired": "Enter your full legal name.",
+  "validationNameLength": "Use 2 to 120 characters.",
+  "mobileSignupHint": "We'll send a 6-digit code to this number.",
+  "validationPasswordRule": "Use 8 to 128 characters with at least one letter and one number.",
+  "confirmPassword": "Confirm password",
+  "validationConfirmRequired": "Type your password again.",
+  "validationPasswordMismatch": "The passwords do not match.",
+  "passwordStrengthWeak": "Password strength: weak",
+  "passwordStrengthFair": "Password strength: fair",
+  "passwordStrengthStrong": "Password strength: strong",
+  "profilePhotoOptional": "Profile photo (optional)",
+  "profilePhotoHint": "JPG, PNG or WEBP, up to 2 MB. Helps your group recognise you.",
+  "addPhoto": "Add a photo",
+  "changePhoto": "Change photo",
+  "removePhoto": "Remove photo",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoTooLarge": "Choose a photo smaller than 2 MB.",
+  "photoWrongType": "Choose a JPG, PNG or WEBP photo.",
+  "acceptTerms": "I accept the Terms of Use and the Privacy Policy.",
+  "readTerms": "Read the Terms of Use",
+  "readPrivacy": "Read the Privacy Policy",
+  "validationTermsRequired": "Accept the Terms of Use and the Privacy Policy to continue.",
+  "createAccountAction": "Create account",
+  "alreadyHaveAccount": "Already have an account?",
+  "phoneTaken": "An account with this mobile number already exists.",
+  "emailTaken": "An account with this email address already exists.",
+  "errorTooMany": "Too many attempts. Try again in a few minutes.",
+  "couldNotOpenLink": "Could not open the link.",
+  "verifyTitle": "Verify your number",
+  "verifySentTo": "We sent a 6-digit code to {phone}.",
+  "@verifySentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "changeNumber": "Change number",
+  "otpCodeLabel": "6-digit code",
+  "resendIn": "Resend code in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "codeResent": "We sent you a new code.",
+  "codeWrongAttempts": "{count, plural, =1{That code is not right. 1 try left.} other{That code is not right. {count} tries left.}}",
+  "@codeWrongAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codeWrong": "That code is not right.",
+  "codeExpired": "This code has expired. Ask for a new code.",
+  "codeLocked": "Too many wrong codes. Ask for a new code.",
+  "checkingCode": "Checking your code…",
+  "photoUploadFailed": "Your account is ready, but your photo did not upload. You can add it later.",
+  "continueToHome": "Continue",
+  "verifyNumberFirst": "Verify your mobile number first.",
+  "verifyNow": "Verify now",
+  "verifyUseMobile": "Log in with your mobile number to verify it.",
+  "createStokvel": "Create a stokvel",
+  "createStokvelComingNext": "Creating a stokvel in the app is coming in the next step. For now, join one with a code from its administrator."
 }

@@ -259,10 +259,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinWithCode => 'Join a group with a 5-digit code';
 
   @override
-  String get registrationComingNext =>
-      'Registration opens in the next release. Ask your administrator for a group code to join.';
-
-  @override
   String get sampleGroupName => 'Ubuntu Savings Circle';
 
   @override
@@ -1172,4 +1168,178 @@ class AppLocalizationsEn extends AppLocalizations {
   String networkValue(String name, int chainId) {
     return '$name · Chain ID $chainId';
   }
+
+  @override
+  String get registerTitle => 'Create your account';
+
+  @override
+  String get registerSubtitle =>
+      'Use your real details. Your stokvel needs to know who you are.';
+
+  @override
+  String get fullLegalName => 'Full legal name';
+
+  @override
+  String get fullNameHint => 'As it appears on your ID.';
+
+  @override
+  String get validationNameRequired => 'Enter your full legal name.';
+
+  @override
+  String get validationNameLength => 'Use 2 to 120 characters.';
+
+  @override
+  String get mobileSignupHint => 'We\'ll send a 6-digit code to this number.';
+
+  @override
+  String get validationPasswordRule =>
+      'Use 8 to 128 characters with at least one letter and one number.';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get validationConfirmRequired => 'Type your password again.';
+
+  @override
+  String get validationPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get passwordStrengthWeak => 'Password strength: weak';
+
+  @override
+  String get passwordStrengthFair => 'Password strength: fair';
+
+  @override
+  String get passwordStrengthStrong => 'Password strength: strong';
+
+  @override
+  String get profilePhotoOptional => 'Profile photo (optional)';
+
+  @override
+  String get profilePhotoHint =>
+      'JPG, PNG or WEBP, up to 2 MB. Helps your group recognise you.';
+
+  @override
+  String get addPhoto => 'Add a photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get photoTooLarge => 'Choose a photo smaller than 2 MB.';
+
+  @override
+  String get photoWrongType => 'Choose a JPG, PNG or WEBP photo.';
+
+  @override
+  String get acceptTerms => 'I accept the Terms of Use and the Privacy Policy.';
+
+  @override
+  String get readTerms => 'Read the Terms of Use';
+
+  @override
+  String get readPrivacy => 'Read the Privacy Policy';
+
+  @override
+  String get validationTermsRequired =>
+      'Accept the Terms of Use and the Privacy Policy to continue.';
+
+  @override
+  String get createAccountAction => 'Create account';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get phoneTaken => 'An account with this mobile number already exists.';
+
+  @override
+  String get emailTaken => 'An account with this email address already exists.';
+
+  @override
+  String get errorTooMany => 'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get couldNotOpenLink => 'Could not open the link.';
+
+  @override
+  String get verifyTitle => 'Verify your number';
+
+  @override
+  String verifySentTo(String phone) {
+    return 'We sent a 6-digit code to $phone.';
+  }
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get otpCodeLabel => '6-digit code';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeResent => 'We sent you a new code.';
+
+  @override
+  String codeWrongAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'That code is not right. $count tries left.',
+      one: 'That code is not right. 1 try left.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get codeWrong => 'That code is not right.';
+
+  @override
+  String get codeExpired => 'This code has expired. Ask for a new code.';
+
+  @override
+  String get codeLocked => 'Too many wrong codes. Ask for a new code.';
+
+  @override
+  String get checkingCode => 'Checking your code…';
+
+  @override
+  String get photoUploadFailed =>
+      'Your account is ready, but your photo did not upload. You can add it later.';
+
+  @override
+  String get continueToHome => 'Continue';
+
+  @override
+  String get verifyNumberFirst => 'Verify your mobile number first.';
+
+  @override
+  String get verifyNow => 'Verify now';
+
+  @override
+  String get verifyUseMobile => 'Log in with your mobile number to verify it.';
+
+  @override
+  String get createStokvel => 'Create a stokvel';
+
+  @override
+  String get createStokvelComingNext =>
+      'Creating a stokvel in the app is coming in the next step. For now, join one with a code from its administrator.';
 }

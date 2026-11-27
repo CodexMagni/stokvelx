@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/sx_button.dart';
+import '../../../core/widgets/sx_code_input.dart';
 import '../../../core/widgets/sx_card.dart';
 import '../../../core/widgets/sx_icons.dart';
 import '../../../core/widgets/sx_pill.dart';
@@ -100,7 +101,7 @@ class _JoinGroupScreenState extends ConsumerState<JoinGroupScreen> {
             Text(l.joinCodeExplainer, style: AppText.body.copyWith(fontSize: 14.5)),
           ],
         ),
-        _CodeBoxes(controller: _code, focusNode: _focus, verifying: _verifying, semanticLabel: l.joinCodeFieldLabel),
+        SxCodeInput(length: 5, controller: _code, focusNode: _focus, enabled: !_verifying, semanticLabel: l.joinCodeFieldLabel),
         if (_verifying)
           Row(children: [
             const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
@@ -161,74 +162,6 @@ class _JoinGroupScreenState extends ConsumerState<JoinGroupScreen> {
               SxButton(label: l.close, variant: SxButtonVariant.dark, onPressed: () => Navigator.pop(ctx)),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Five boxes backed by one hidden text field: auto-advance, paste and
-/// backspace all work natively.
-class _CodeBoxes extends StatelessWidget {
-  const _CodeBoxes({required this.controller, required this.focusNode, required this.verifying, required this.semanticLabel});
-
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final bool verifying;
-  final String semanticLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = controller.text;
-    return Semantics(
-      label: semanticLabel,
-      textField: true,
-      child: GestureDetector(
-        onTap: focusNode.requestFocus,
-        child: Stack(
-          children: [
-            Opacity(
-              opacity: 0,
-              child: SizedBox(
-                height: 64,
-                child: TextField(
-                  controller: controller,
-                  focusNode: focusNode,
-                  autofocus: true,
-                  enabled: !verifying,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5)],
-                  autofillHints: const [AutofillHints.oneTimeCode],
-                  showCursor: false,
-                ),
-              ),
-            ),
-            ListenableBuilder(
-              listenable: focusNode,
-              builder: (context, _) => Row(
-                children: [
-                  for (var i = 0; i < 5; i++) ...[
-                    if (i > 0) const SizedBox(width: 10),
-                    Expanded(
-                      child: Container(
-                        height: 64,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(AppRadius.button),
-                          border: Border.all(
-                            width: 1.5,
-                            color: focusNode.hasFocus && i == text.length.clamp(0, 4) ? AppColors.violet : AppColors.line,
-                          ),
-                        ),
-                        child: Text(i < text.length ? text[i] : '', style: AppText.mono(28, AppColors.white)),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );

@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/join_group_screen.dart';
+import '../../features/auth/domain/registration_draft.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/auth/presentation/verify_phone_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
 import '../../features/community/presentation/community_screen.dart';
 import '../../features/contribute/presentation/contribute_screen.dart';
@@ -21,6 +24,8 @@ abstract final class Routes {
   static const splash = '/splash';
   static const welcome = '/welcome';
   static const login = '/login';
+  static const register = '/register';
+  static const verifyPhone = '/verify-phone';
   static const join = '/join';
   static const home = '/home';
   static const vault = '/vault';
@@ -34,7 +39,10 @@ abstract final class Routes {
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-const _publicRoutes = {Routes.welcome, Routes.login, Routes.join};
+const _publicRoutes = {Routes.welcome, Routes.login, Routes.join, Routes.register, Routes.verifyPhone};
+
+/// Screens only for people who are not signed in yet.
+const _signedOutOnly = {Routes.splash, Routes.welcome, Routes.login, Routes.register, Routes.verifyPhone};
 
 final routerProvider = Provider<GoRouter>((ref) {
   // read, not watch: the router must not be rebuilt on every session change;
@@ -52,10 +60,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           return loc == Routes.splash ? null : Routes.splash;
         case SessionPhase.signedOut:
           if (loc == Routes.splash) return Routes.welcome;
+          // Verify needs a sign-up in progress (the number the code went to).
+          if (loc == Routes.verifyPhone && ref.read(registrationDraftProvider)?.awaitingCode != true) return Routes.register;
           // Auth guard: unauthenticated users never reach the shell.
           return _publicRoutes.contains(loc) ? null : Routes.login;
         case SessionPhase.signedIn:
-          if (loc == Routes.splash || loc == Routes.welcome || loc == Routes.login) return Routes.home;
+          if (_signedOutOnly.contains(loc)) return Routes.home;
           return null;
       }
     },
@@ -63,6 +73,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.splash, builder: (_, __) => const SplashScreen()),
       GoRoute(path: Routes.welcome, builder: (_, __) => const WelcomeScreen()),
       GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
+      GoRoute(path: Routes.register, builder: (_, __) => const RegisterScreen()),
+      GoRoute(path: Routes.verifyPhone, builder: (_, __) => const VerifyPhoneScreen()),
       GoRoute(path: Routes.join, parentNavigatorKey: _rootKey, builder: (_, __) => const JoinGroupScreen()),
       GoRoute(path: Routes.contribute, parentNavigatorKey: _rootKey, builder: (_, __) => const ContributeScreen()),
       GoRoute(

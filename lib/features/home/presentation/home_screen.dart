@@ -69,7 +69,13 @@ class HomeScreen extends ConsumerWidget {
           value: dashboard,
           onRetry: () => ref.invalidate(homeDashboardProvider),
           data: (d) => d == null || group == null
-              ? SxEmptyView(message: l.noGroupYet, icon: SxIcons.community, actionLabel: l.joinWithCode, onAction: () => context.push(Routes.join))
+              ? Column(
+                  children: [
+                    SxEmptyView(message: l.noGroupYet, icon: SxIcons.community, actionLabel: l.joinWithCode, onAction: () => context.push(Routes.join)),
+                    // Group creation exists in the API; its screen is the next feature.
+                    SxButton(label: l.createStokvel, variant: SxButtonVariant.ghost, onPressed: () => showSxSnack(context, l.createStokvelComingNext)),
+                  ],
+                )
               : _DashboardBody(dashboard: d, group: group),
         ),
       ],
